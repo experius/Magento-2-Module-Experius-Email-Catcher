@@ -1,3 +1,5 @@
+![Email Catcher](docs/images/banner.svg)
+
 # experius/module-emailcatcher
 
 Magento 2 module **`Experius_EmailCatcher`** intercepts outgoing mail, stores copies in the database, and exposes them in the admin. It supports preview, resend, forward, retention cleanup, and rules that limit which messages are delivered—especially alongside Magento’s **Disable Email Communications** setting.

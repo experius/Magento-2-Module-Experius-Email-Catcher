@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Email Catcher — Intercept outgoing mail, store copies, and control delivery from admin.">
+  <title>Email Catcher</title>
+  <rect x="0" y="0" width="1280" height="320" rx="24" fill="#E3E3D6"/>
+  <g font-family="'NB International Pro', Manrope, 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#0F0F10">
+    <text x="72" y="104" font-family="'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" letter-spacing="2.4" fill="#0F0F10" fill-opacity="0.64">EXPERIUS · MAGENTO 2 MODULE</text>
+    <text x="72" y="182" font-size="64" font-weight="700" letter-spacing="-1.28">Email Catcher</text>
+    <text x="72" y="236" font-family="Manrope, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#0F0F10" fill-opacity="0.64">Intercept outgoing mail, store copies, and control delivery from admin.</text>
+  </g>
+  <g transform="translate(1000 64)">
+    <rect x="0" y="0" width="192" height="192" rx="24" fill="#FFFFFF" stroke="#0F0F10" stroke-opacity="0.1" stroke-width="1.5"/>
+    <g fill="none" stroke="#0F0F10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M48 76 L96 116 L144 76"/>
+      <path d="M48 76 L48 140 L144 140 L144 76"/>
+      <path d="M64 120 L88 120" stroke-opacity="0.64"/>
+      <path d="M64 128 L104 128" stroke-opacity="0.38"/>
+    </g>
+  </g>
+</svg>
