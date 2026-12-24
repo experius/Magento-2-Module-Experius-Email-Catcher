@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace Experius\EmailCatcher\Model;
 
+use Laminas\Mail\Message as LaminasMessage;
 use Magento\Framework\Data\Collection\AbstractDb;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Model\AbstractModel;
@@ -79,10 +80,10 @@ class Emailcatcher extends AbstractModel
         if (!method_exists($bodyObject, 'getRawContent') && method_exists($message, 'getRawMessage')) {
             $body = $message->getRawMessage();
             $body = quoted_printable_decode($body);
-            $recipient = $this->getEmailAddressesFromObject($message->getTo());
-            $cc = $message->getCc() ? $this->getEmailAddressesFromObject($message->getCc()) : null;
-            $bcc = $message->getBcc() ? $this->getEmailAddressesFromObject($message->getBcc()) : null;
-            $sender = $this->getEmailAddressesFromObject($message->getFrom());
+            $recipient = implode(',', $this->getMessageAddresses($message, 'To'));
+            $cc = implode(',', $this->getMessageAddresses($message, 'Cc')) ?: null;
+            $bcc = implode(',', $this->getMessageAddresses($message, 'Bcc')) ?: null;
+            $sender = implode(',', $this->getMessageAddresses($message, 'From'));
         } elseif (method_exists($bodyObject, 'getRawContent')) {
             $body = $bodyObject->getRawContent();
             $recipient = implode(',', $message->getRecipients());
@@ -127,6 +128,30 @@ class Emailcatcher extends AbstractModel
         }
 
         return $emailAddresses;
+    }
+
+    /**
+     * Get the email addresses a message has in its From, To, Cc or Bcc header
+     *
+     * Magento\Framework\Mail\EmailMessage has getters for these, but the Magento\Framework\Mail\Message it extends
+     * only has setters. Up to Magento 2.4.7 those messages can be sent as well, core then reads the addresses from
+     * the raw message.
+     *
+     * @param $message
+     * @param string $header
+     * @return string[]
+     */
+    public function getMessageAddresses($message, string $header): array
+    {
+        $getter = 'get' . $header;
+        $addresses = null;
+        if (method_exists($message, $getter)) {
+            $addresses = $message->$getter();
+        } elseif (method_exists($message, 'getRawMessage') && class_exists(LaminasMessage::class)) {
+            $addresses = LaminasMessage::fromString($message->getRawMessage())->$getter();
+        }
+
+        return $this->getEmailAddressesFromObject($addresses ?? [], false);
     }
 
     /**
