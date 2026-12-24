@@ -99,6 +99,6 @@ class TransportInterface
      */
     protected function getToEmailAddress($subject): string
     {
-        return $subject->getMessage()->getTo()[0]->getEmail() ?? '';
+        return $this->emailcatcher->getMessageAddresses($subject->getMessage(), 'To')[0] ?? '';
     }
 }

@@ -37,17 +37,13 @@ class TransportInterfacePlugin
         }
 
         if ($this->emailcatcher->developmentAdminAllowedEnabled()) {
-            $emailAddresses = [];
-            foreach ($subject->getMessage()->getTo() ?? [] as $to) {
-                $emailAddresses[] = $to->getEmail();
-            }
-            foreach ($subject->getMessage()->getCc() ?? [] as $cc) {
-                $emailAddresses[] = $cc->getEmail();
-            }
-            foreach ($subject->getMessage()->getBcc() ?? [] as $bcc) {
-                $emailAddresses[] = $bcc->getEmail();
-            }
-            if ($this->containsOnlyAdminUsers($emailAddresses)) {
+            $message = $subject->getMessage();
+            $emailAddresses = array_merge(
+                $this->emailcatcher->getMessageAddresses($message, 'To'),
+                $this->emailcatcher->getMessageAddresses($message, 'Cc'),
+                $this->emailcatcher->getMessageAddresses($message, 'Bcc')
+            );
+            if ($emailAddresses && $this->containsOnlyAdminUsers($emailAddresses)) {
                 $proceed();
             }
         }
