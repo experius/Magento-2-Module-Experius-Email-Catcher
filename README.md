@@ -358,6 +358,19 @@ php bin/magento cache:flush
 
 The `experius_emailcatcher` table is not dropped by this module’s uninstall flow; remove it manually if required.
 
+## GDPR anonymization (`smile/gdpr-dump`)
+
+This module ships a [Smile GDPR Dump](https://github.com/Smile-SA/gdpr-dump) 5.x profile for its database table (`experius_emailcatcher`). In a consuming Magento 2 project, merge it with the core Magento template in your project-level config (for example `gdpr-dump.yaml` at the Magento root):
+
+```yaml
+---
+extends:
+  - 'magento2'
+  - 'vendor/experius/module-emailcatcher/gdpr.yaml'
+```
+
+Run `gdpr-dump` against that composed config when you need anonymized database exports for non-production environments.
+
 ## Changelog
 
 Release history: [CHANGELOG.md](CHANGELOG.md).
