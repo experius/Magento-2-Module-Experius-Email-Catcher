@@ -1,0 +1,24 @@
+---
+tables:
+  experius_emailcatcher:
+    converters:
+      recipient:
+        converter: 'randomizeEmail'
+        cache_key: 'emailcatcher_email'
+      sender:
+        converter: 'randomizeEmail'
+        cache_key: 'emailcatcher_email'
+      to:
+        converter: 'randomizeEmail'
+        cache_key: 'emailcatcher_email'
+      from:
+        converter: 'randomizeEmail'
+        cache_key: 'emailcatcher_email'
+      cc:
+        converter: 'anonymizeText'
+      bcc:
+        converter: 'anonymizeText'
+      subject:
+        converter: 'anonymizeText'
+      body:
+        converter: 'anonymizeText'
